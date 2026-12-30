@@ -7,8 +7,12 @@ root = Path(__file__).resolve().parent.parent
 rep = check(load(root / "examples/synthetic.csv"), n_boot=0)
 _, truth = synth.simulate()
 W, H, L, T, R, B = 760, 340, 60, 50, 30, 50
-sx = lambda v: L + v * (W - L - R)
-sy = lambda v: T + (1 - v) / 2 * (H - T - B)
+def sx(v):
+    return L + v * (W - L - R)
+
+
+def sy(v):
+    return T + (1 - v) / 2 * (H - T - B)
 s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#24292f">',
      f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
      f'<text x="{L}" y="28" font-size="15" font-weight="bold">Each dot is one question in the synthetic eval</text>']

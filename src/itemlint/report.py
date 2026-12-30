@@ -125,7 +125,8 @@ th{background:#f6f8fa}td{font-variant-numeric:tabular-nums}.n{color:#6b7280}"""
 
 
 def _html_table(head, rows) -> str:
-    e = lambda c: html.escape(str(c))
+    def e(c):
+        return html.escape(str(c))
     th = "".join(f"<th>{e(c)}</th>" for c in head)
     body = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in rows)
     return f"<table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>"
